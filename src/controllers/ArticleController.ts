@@ -123,10 +123,64 @@ export const updateSourceSchema = createSourceSchema.partial();
 export type UpdateSourceInput = z.infer<typeof updateSourceSchema>;
 
 import type { Image as PrismaImage } from "@prisma/client";
-import { createImageSchema } from "../schemas/image.schema";
+import { CreateImageSchema } from "../schemas/ImageSchema";
 
 export type ImageType = PrismaImage;
 
-export const updateImageSchema = createImageSchema.partial();
+export const updateImageSchema = CreateImageSchema.partial();
 
 export type UpdateImageInput = z.infer<typeof updateImageSchema>;
+
+import { ImageSchema } from "../schemas/ImageSchema";
+import { VersionSchema } from "../schemas/VersionSchema";
+
+import type { Version as PrismaVersion } from "@prisma/client";
+
+export type VersionType = PrismaVersion;
+
+export const CreateVersionSchema = VersionSchema.omit({
+  version_id: true,
+  modification_date: true,
+});
+
+export type CreateVersionInput = z.infer<typeof CreateVersionSchema>;
+
+import type { Comment as PrismaComment } from "@prisma/client";
+import { CommentSchema } from "../schemas/CommentSchema";
+
+export type CommentType = PrismaComment;
+
+export const CreateCommentSchema = CommentSchema;
+
+export type CreateCommentInput = z.infer<typeof CreateCommentSchema>;
+
+import {
+  UpdateCommentSchema,
+} from "../schemas/CommentSchema";
+import { StudentSchema } from "../schemas/StudentSchema";
+
+import type { Student as PrismaStudent } from "@prisma/client";
+
+export type StudentType = PrismaStudent;
+
+export const UpdateStudentSchema = StudentSchema.omit({
+  student_id: true,
+}).partial();
+
+export type UpdateStudentInput = z.infer<typeof UpdateStudentSchema>;
+
+import type { Teacher as PrismaTeacher } from "@prisma/client";
+import { TeacherSchema } from "../schemas/TeacherSchema";
+
+export type TeacherType = PrismaTeacher;
+
+export const UpdateTeacherSchema = TeacherSchema.omit({
+  teacher_id: true,
+}).partial();
+
+export type UpdateTeacherInput = z.infer<typeof UpdateTeacherSchema>;
+
+import {
+  CreateTeacherSchema,
+} from "../schemas/TeacherSchema";
+

@@ -108,3 +108,81 @@ export const createImageSchema = imageSchema.omit({
 });
 
 export type CreateImageInput = z.infer<typeof createImageSchema>;
+
+import { z } from "zod";
+
+export const VersionSchema = z.object({
+  version_id: z.number().int(),
+
+  version_number: z.number().int(),
+
+  previous_content: z.string(),
+
+  modification_date: z.coerce.date(),
+
+  justification: z.string(),
+
+  article_id: z.number().int(),
+
+  user_id: z.number().int(),
+});
+
+export type VersionType = z.infer<typeof VersionSchema>;
+
+import { z } from "zod";
+
+export const CommentSchema = z.object({
+  comment_id: z.number().int(),
+
+  text: z.string().min(1, "O comentário é obrigatório"),
+
+  publication_date: z.string().min(1, "A data de publicação é obrigatória"),
+
+  user_id: z.number().int(),
+
+  article_id: z.number().int(),
+});
+
+export type CommentType = z.infer<typeof CommentSchema>;
+
+import { z } from "zod";
+
+export const StudentSchema = z.object({
+  student_id: z.number().int(),
+
+  user_id: z.number().int(),
+
+  enrollment: z.number().int(),
+
+  course: z.string().min(1, "Curso é obrigatório"),
+
+  semester: z.number().int().min(1, "Semestre inválido"),
+});
+
+export type StudentType = z.infer<typeof StudentSchema>;
+
+import { z } from "zod";
+
+export const TeacherSchema = z.object({
+  teacher_id: z.number().int(),
+
+  user_id: z.number().int(),
+
+  education: z.string().min(1, "Formação acadêmica é obrigatória"),
+
+  specialization: z.string().min(1, "Especialização é obrigatória"),
+
+  department: z.string().min(1, "Departamento é obrigatório"),
+});
+
+export type TeacherType = z.infer<typeof TeacherSchema>;
+
+export const CreateTeacherSchema = TeacherSchema;
+
+export type CreateTeacherInput = z.infer<typeof CreateTeacherSchema>;
+
+export const UpdateTeacherSchema = CreateTeacherSchema.omit({
+  teacher_id: true,
+}).partial();
+
+export type UpdateTeacherInput = z.infer<typeof UpdateTeacherSchema>;
