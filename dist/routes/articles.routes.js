@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.articlesRouter = void 0;
+const express_1 = require("express");
+const ArticleController_1 = require("../controllers/ArticleController");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const router = (0, express_1.Router)();
+exports.articlesRouter = router;
+const controller = new ArticleController_1.ArticleController();
+router.get("/articles", controller.list);
+router.get("/articles/:id", controller.findById);
+router.post("/articles", auth_middleware_1.authMiddleware, controller.create);
+router.put("/articles/:id", auth_middleware_1.authMiddleware, controller.update);
+router.delete("/articles/:id", auth_middleware_1.authMiddleware, controller.delete);

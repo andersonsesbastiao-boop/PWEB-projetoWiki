@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.roleRouter = void 0;
+const express_1 = require("express");
+const RoleController_1 = require("../controllers/RoleController");
+const auth_middleware_1 = require("../middlewares/auth.middleware");
+const permission_middleware_1 = require("../middlewares/permission.middleware");
+const router = (0, express_1.Router)();
+exports.roleRouter = router;
+const controller = new RoleController_1.RoleController();
+router.use(auth_middleware_1.authMiddleware);
+router.post("/roles", (0, permission_middleware_1.permissionMiddleware)("MANAGE_ROLES"), controller.create);
+router.get("/roles", (0, permission_middleware_1.permissionMiddleware)("VIEW_ROLES"), controller.list);
+router.post("/roles/:roleId/permissions", (0, permission_middleware_1.permissionMiddleware)("MANAGE_ROLES"), controller.addPermission);
+router.post("/users/:userId/roles", (0, permission_middleware_1.permissionMiddleware)("MANAGE_USERS"), controller.assignRole);

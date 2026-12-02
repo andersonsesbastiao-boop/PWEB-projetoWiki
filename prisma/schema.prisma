@@ -1,22 +1,117 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Get a free hosted Postgres database in seconds: npx create-db
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-
 model User {
-  id Int @id @default(autoincrement())
-  name String
-  email String @unique 
-  password String
-  createdAt DateTime @default(now())
+  user_id           Int       @id
+  name              String
+  email             String
+  password          String
+  registration_date DateTime
+  status            String
+  professors        Teacher[]
+  students          Student[]
+  articles          Article[]
+  versions          Version[]
+  comments          Comment[]
+}
+
+model Article {
+  article_id        Int               @id
+  title             String
+  summary           String
+  content           String
+  creation_date     DateTime
+  update_date       DateTime
+  status            String
+  user_id           Int
+  user              User              @relation(fields: [user_id], references: [user_id])
+  articleCategories ArticleCategory[]
+  sources           Source[]
+  images            Image[]
+  comments          Comment[]
+}
+
+model Category {
+  category_id       Int               @id
+  name              String
+  description       String
+  articleCategories ArticleCategory[]
+}
+
+model ArticleCategory {
+  article_id  Int
+  category_id Int
+  article     Article  @relation(fields: [article_id], references: [article_id])
+  category    Category @relation(fields: [category_id], references: [category_id])
+
+  @@id([article_id, category_id])
+}
+
+model Source {
+  source_id   Int      @id
+  title       String
+  url         String
+  author      String
+  access_date DateTime
+  article_id  Int
+  article     Article  @relation(fields: [article_id], references: [article_id])
+}
+
+model Image {
+  image_id   Int     @id
+  file_name  String
+  path       String
+  caption    String
+  alt_text   String
+  article_id Int
+  article    Article @relation(fields: [article_id], references: [article_id])
+}
+
+model Version {
+  version_id        Int      @id
+  version_number    Int
+  previous_content  String
+  modification_date DateTime
+  justification     String
+  article_id        Int
+  user_id           Int
+  user              User     @relation(fields: [user_id], references: [user_id])
+}
+
+model Comment {
+  comment_id       Int     @id
+  text             String
+  publication_date String
+  user_id          Int
+  article_id       Int
+  user             User    @relation(fields: [user_id], references: [user_id])
+  article          Article @relation(fields: [article_id], references: [article_id])
+}
+
+model Student {
+  student_id Int    @id
+  user_id    Int
+  enrollment Int
+  course     String
+  semester   Int
+  user       User   @relation(fields: [user_id], references: [user_id])
+}
+
+model Teacher {
+  teacher_id     Int    @id
+  user_id        Int
+  education      String
+  specialization String
+  department     String
+  user           User   @relation(fields: [user_id], references: [user_id])
 }
